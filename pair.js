@@ -72,10 +72,10 @@ router.get('/', async (req, res) => {
                         const dt = await DanuwaPairWeb.sendMessage(user_jid, {
                             text: sid
                         });
-
-                    } catch (e) {
-                        exec('pm2 restart danuwa');
-                    }
+} catch (e) {
+    console.error("[MEGA UPLOAD ERROR]", e);
+    return;
+}
 
                     await delay(100);
                     return await removeFile('./session');
