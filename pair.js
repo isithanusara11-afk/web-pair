@@ -85,15 +85,17 @@ router.get('/', async (req, res) => {
                     DanuwaPair();
                 }
             });
-        } catch (err) {
-            exec('pm2 restart danuwa-md');
-            console.log("service restarted");
-            DanuwaPair();
-            await removeFile('./session');
-            if (!res.headersSent) {
-                await res.send({ code: "Service Unavailable" });
-            }
-        }
+} catch (err) {
+    console.error("[PAIR ERROR]", err);
+
+    if (!res.headersSent) {
+        res.status(500).send({
+            code: "Service Unavailable"
+        });
+    }
+
+    return;
+}
     }
     return await DanuwaPair();
 });
